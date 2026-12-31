@@ -3,6 +3,10 @@ const pixel = {
   adelante: "M3 1h2v2H3zM5 3h2v2H5zM7 5h2v1H7zM5 6h2v2H5zM3 8h2v2H3z",
   pausa: "M2 1h3v9H2zM6 1h3v9H6z",
   reanudar: "M2 1h2v9H2zM4 2h2v7H4zM6 3h2v5H6zM8 4h1v3H8z",
+  sonido: "M1 4h2v3H1zM3 3h1v5H3zM4 2h1v7H4zM6 4h1v3H6zM8 3h1v5H8z",
+  mudo: "M1 4h2v3H1zM3 3h1v5H3zM4 2h1v7H4zM6 4h1v1H6zM7 5h1v1H7zM8 4h1v1H8zM6 6h1v1H6zM8 6h1v1H8z",
+  subtitulos: "M0 2h11v1H0zM0 8h11v1H0zM0 3h1v5H0zM10 3h1v5h-1zM2 4h3v1H2zM2 5h1v1H2zM2 6h3v1H2zM6 4h3v1H6zM6 5h1v1H6zM6 6h3v1H6z",
+  ampliar: "M1 1h3v1H1zM1 2h1v2H1zM7 1h3v1H7zM9 2h1v2H9zM1 7h1v3H1zM2 9h2v1H2zM9 7h1v3H9zM7 9h2v1H7z",
   menu: "M1 2h9v1H1zM1 5h9v1H1zM1 8h9v1H1z",
 };
 

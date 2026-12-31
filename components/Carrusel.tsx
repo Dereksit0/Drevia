@@ -7,6 +7,11 @@ import { proyectos } from "@/lib/datos";
 const RADIO = 3.8; // radio de la curva, en anchos de ventana
 const VELOCIDAD = 0.075; // ventanas por segundo
 const GRADOS = 180 / Math.PI;
+// Enfoque al pasar el mouse: crece un poco, gira hacia el frente y oscurece a los demás.
+const CRECER = 0.06;
+const ENDEREZAR = 0.6;
+const VELO = 0.55;
+const ESPERA = 90; // ms sobre la ventana antes de enfocarla, para que no parpadee al cruzar
 
 /**
  * Ventanas de navegador sobre una curva. Avanza solo y en ciclo sin duplicar
@@ -17,6 +22,7 @@ export function Carrusel() {
   const mover = useRef<(pasos: number) => void>(() => {});
   const [pausado, setPausado] = useState(false);
   const pausa = useRef(false);
+  const n = proyectos.length;
 
   useEffect(() => {
     pausa.current = pausado;
@@ -26,7 +32,6 @@ export function Carrusel() {
     const el = pista.current;
     if (!el) return;
     const ventanas = [...el.querySelectorAll<HTMLElement>("[data-ventana]")];
-    const n = ventanas.length;
     if (!n) return;
 
     const menosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -38,6 +43,10 @@ export function Carrusel() {
     let encima = false;
     let arrastre: { x: number; meta: number } | null = null;
     let cuadro = 0;
+    let candidata = -1; // ventana bajo el mouse
+    let desde = 0;
+    const focos = ventanas.map(() => 0); // 0 = normal, 1 = enfocada
+    let velo = 0;
 
     mover.current = (pasos) => {
       meta = Math.round(meta - inicio + pasos) + inicio;
@@ -53,17 +62,32 @@ export function Carrusel() {
       const radio = ancho * RADIO;
       if (!menosMovimiento.matches && !pausa.current && !encima && !arrastre) meta -= dt * VELOCIDAD;
       actual = menosMovimiento.matches ? meta : actual + (meta - actual) * (1 - Math.exp(-dt * (arrastre ? 18 : 5)));
+      const enfocada = !arrastre && candidata >= 0 && t - desde > ESPERA ? candidata : -1;
+      const suavizar = menosMovimiento.matches ? 1 : 1 - Math.exp(-dt * 11);
+      velo += ((enfocada >= 0 ? VELO : 0) - velo) * suavizar;
       ventanas.forEach((ventana, i) => {
+        focos[i] += ((i === enfocada ? 1 : 0) - focos[i]) * suavizar;
+        const foco = focos[i];
+        const tamano = menosMovimiento.matches ? 1 : 1 + CRECER * foco;
+        const giro = menosMovimiento.matches ? 1 : 1 - ENDEREZAR * foco;
         const lugar = ((((i + actual + n / 2) % n) + n) % n) - n / 2;
         const angulo = (lugar * paso) / radio;
-        ventana.style.transform = `translate3d(${(radio * Math.sin(angulo)).toFixed(2)}px, 0, ${(-radio * (1 - Math.cos(angulo))).toFixed(2)}px) rotateY(${(angulo * GRADOS).toFixed(3)}deg)`;
+        ventana.style.transform = `translate3d(${(radio * Math.sin(angulo)).toFixed(2)}px, 0, ${(-radio * (1 - Math.cos(angulo))).toFixed(2)}px) rotateY(${(angulo * GRADOS * giro).toFixed(3)}deg) scale(${tamano.toFixed(4)})`;
+        ventana.style.zIndex = i === enfocada ? "2" : foco > 0.05 ? "1" : "";
+        ventana.style.setProperty("--velo", (velo * (1 - foco)).toFixed(3));
       });
     };
 
     const control = new AbortController();
     const { signal } = control;
     el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") encima = true; }, { signal });
-    el.addEventListener("pointerleave", () => { encima = false; }, { signal });
+    el.addEventListener("pointerleave", () => { encima = false; candidata = -1; }, { signal });
+    el.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const ventana = (e.target as Element).closest<HTMLElement>("[data-ventana]");
+      const nueva = ventana ? ventanas.indexOf(ventana) : -1;
+      if (nueva !== candidata) { candidata = nueva; desde = performance.now(); }
+    }, { signal });
     el.addEventListener("pointerdown", (e) => { arrastre = { x: e.clientX, meta }; el.style.cursor = "grabbing"; }, { signal });
     window.addEventListener("pointermove", (e) => {
       if (arrastre) meta = arrastre.meta + ((e.clientX - arrastre.x) / ventanas[0].offsetWidth) * 1.1;
@@ -74,9 +98,8 @@ export function Carrusel() {
 
     cuadro = requestAnimationFrame(pintar);
     return () => { cancelAnimationFrame(cuadro); control.abort(); };
-  }, []);
-
-  const n = proyectos.length;
+    // Si cambia la cantidad de proyectos, vuelve a contar las ventanas.
+  }, [n]);
 
   return (
     <div className="carrusel" role="region" aria-roledescription="carrusel" aria-label="Proyectos recientes">

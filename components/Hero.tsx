@@ -1,12 +1,15 @@
 import { Carrusel } from "./Carrusel";
 import { IconoWhatsApp } from "./Iconos";
 import { Navegacion } from "./Navegacion";
+import { Pixeles } from "./Pixeles";
 import { whatsapp } from "@/lib/datos";
 
 export function Hero() {
   return (
     <header id="inicio" className="hero">
-      <div className="hero-borde" aria-hidden="true" />
+      <div className="hero-borde" aria-hidden="true">
+        <Pixeles borde="hero" desfase={0} desfaseCelular={-420} />
+      </div>
       <img className="cubo cubo-1" src="/img/cubo-cian.webp" alt="" aria-hidden="true" />
       <img className="cubo cubo-2" src="/img/cubo-noche.webp" alt="" aria-hidden="true" />
       <img className="cubo cubo-3" src="/img/cubo-brillo.webp" alt="" aria-hidden="true" />

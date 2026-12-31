@@ -25,17 +25,136 @@ export type Proyecto = {
   celular: string | null; // 720 × 1504 px (9:18.8)
 };
 
-const pendiente = (n: number): Proyecto => ({
-  nombre: `[Proyecto ${n}]`,
-  descripcion: "[Qué es y para quién, en una frase]",
-  dato: "[Dato real]",
-  dominio: "[dominio.com]",
-  enlace: null,
-  computadora: null,
-  celular: null,
-});
-
-export const proyectos: Proyecto[] = [1, 2, 3, 4, 5, 6].map(pendiente);
+// Los datos salen de lo que cada negocio publica en su propio sitio (30 de diciembre de 2026).
+// Los primeros 6 aparecen en la página de inicio; todos aparecen en el carrusel y en /proyectos.
+export const proyectos: Proyecto[] = [
+  {
+    nombre: "OLA Inmuebles",
+    descripcion: "Portal inmobiliario y CRM para una inmobiliaria en Puebla.",
+    dato: "Casas, terrenos, locales y oficinas en venta y renta",
+    dominio: "olainmuebles.com",
+    enlace: "https://olainmuebles.com/",
+    computadora: "/proyectos/ola-computadora.webp",
+    celular: "/proyectos/ola-celular.webp",
+  },
+  {
+    nombre: "Graphicolor",
+    descripcion: "Tienda en línea de stickers e imprenta en Puebla.",
+    dato: "Stickers, DTF, grabado láser y bordados en un solo lugar",
+    dominio: "graphicolorestudio.com",
+    enlace: "https://graphicolorestudio.com/es",
+    computadora: "/proyectos/graphicolor-computadora.webp",
+    celular: "/proyectos/graphicolor-celular.webp",
+  },
+  {
+    nombre: "Central Dent",
+    descripcion: "Página web de una clínica dental con sucursales en varios estados.",
+    dato: "17 sucursales",
+    dominio: "centraldentmx.com",
+    enlace: "https://centraldentmx.com/",
+    computadora: "/proyectos/centraldent-computadora.webp",
+    celular: "/proyectos/centraldent-celular.webp",
+  },
+  {
+    nombre: "IN.Stock Depósito Dental",
+    descripcion: "Tienda en línea de insumos y equipo para odontólogos.",
+    dato: "Más de 9,500 productos",
+    dominio: "instockdepositodental.com",
+    enlace: "https://www.instockdepositodental.com/",
+    computadora: "/proyectos/instock-computadora.webp",
+    celular: "/proyectos/instock-celular.webp",
+  },
+  {
+    nombre: "Kraken Fitness",
+    descripcion: "Página web de un gimnasio de cross training en Puebla.",
+    dato: "Gimnasio oficial de HYROX",
+    dominio: "krakenfitnesspuebla.com",
+    enlace: "https://krakenfitnesspuebla.com/",
+    computadora: "/proyectos/kraken-computadora.webp",
+    celular: "/proyectos/kraken-celular.webp",
+  },
+  {
+    nombre: "MusclEvolution",
+    descripcion: "Tienda en línea de suplementos deportivos.",
+    dato: "Más de 10 mil clientes",
+    dominio: "musclevolution.com",
+    enlace: "https://musclevolution.com/",
+    computadora: "/proyectos/musclevolution-computadora.webp",
+    celular: "/proyectos/musclevolution-celular.webp",
+  },
+  {
+    nombre: "Alumax",
+    descripcion: "Página web de una vidriería que instala en Edomex y CDMX.",
+    dato: "Más de 30 años de experiencia",
+    dominio: "alumaxmexico.com",
+    enlace: "https://www.alumaxmexico.com/",
+    computadora: "/proyectos/alumax-computadora.webp",
+    celular: "/proyectos/alumax-celular.webp",
+  },
+  {
+    nombre: "MAAP Grúas",
+    descripcion: "Página web de renta de grúas y maniobras industriales en Puebla.",
+    dato: "Seis grúas propias, de hasta 70 toneladas",
+    dominio: "gruasmaap.vercel.app",
+    enlace: "https://gruasmaap.vercel.app/",
+    computadora: "/proyectos/gruasmaap-computadora.webp",
+    celular: "/proyectos/gruasmaap-celular.webp",
+  },
+  {
+    nombre: "Mente en Crisis",
+    descripcion: "Página web de un psicólogo en Playa del Carmen.",
+    dato: "Terapia presencial y en línea en todo México",
+    dominio: "menteencrisis.vercel.app",
+    enlace: "https://menteencrisis.vercel.app/",
+    computadora: "/proyectos/menteencrisis-computadora.webp",
+    celular: "/proyectos/menteencrisis-celular.webp",
+  },
+  {
+    nombre: "Void Harvest",
+    descripcion: "Videojuego de naves con estética neón.",
+    dato: "10 oleadas y 3 jefes, sin instalar nada",
+    dominio: "void-harvest.vercel.app",
+    enlace: "https://void-harvest.vercel.app/",
+    computadora: "/proyectos/voidharvest-computadora.webp",
+    celular: "/proyectos/voidharvest-celular.webp",
+  },
+  {
+    nombre: "FrankenTillería",
+    descripcion: "Videojuego de artillería por turnos para dos jugadores.",
+    dato: "Criaturas armadas con piezas de cinco donantes",
+    dominio: "videojuegotopicos.vercel.app",
+    enlace: "https://videojuegotopicos.vercel.app/",
+    computadora: "/proyectos/frakentilleria-computadora.webp",
+    celular: "/proyectos/frakentilleria-celular.webp",
+  },
+  {
+    nombre: "Ludimente",
+    descripcion: "Sistema de gestión para un consultorio de psicopedagogía infantil.",
+    dato: "Pacientes, agenda, pagos y portal para papás",
+    dominio: "ludimente.app",
+    enlace: null, // Sistema privado: no se enlaza el inicio de sesión.
+    computadora: "/proyectos/ludimente-computadora.webp",
+    celular: "/proyectos/ludimente-celular.webp",
+  },
+  {
+    nombre: "DidacticosIQ",
+    descripcion: "Página web de una distribuidora de material didáctico al mayoreo.",
+    dato: "Más de 500 productos",
+    dominio: "didacticosiq.com",
+    enlace: "https://didacticosiq.com/",
+    computadora: "/proyectos/didacticosiq-computadora.webp",
+    celular: "/proyectos/didacticosiq-celular.webp",
+  },
+  {
+    nombre: "PLATA925",
+    descripcion: "Página web de joyería mexicana de plata para Estados Unidos.",
+    dato: "Plata .925 con certificado de Taxco",
+    dominio: "compraplata925.com",
+    enlace: "https://compraplata925.com/es",
+    computadora: "/proyectos/plata925-computadora.webp",
+    celular: "/proyectos/plata925-celular.webp",
+  },
+];
 
 export const servicios = [
   { nombre: "Páginas web", corto: "Páginas web", icono: "web", texto: "Para que te encuentren, te entiendan y te escriban.", mensaje: "quiero cotizar una página web." },
@@ -44,6 +163,8 @@ export const servicios = [
   { nombre: "Sistemas a la medida", corto: "Sistemas", icono: "sistema", texto: "Para dejar el Excel y trabajar como tu negocio funciona.", mensaje: "quiero cotizar un sistema a la medida." },
   { nombre: "CRM", corto: "CRM", icono: "crm", texto: "Para saber quién te preguntó y darle seguimiento.", mensaje: "quiero cotizar un CRM." },
   { nombre: "ERP", corto: "ERP", icono: "erp", texto: "Para ver ventas, compras e inventario en un solo lugar.", mensaje: "quiero cotizar un ERP." },
+  { nombre: "Aplicaciones móviles", corto: "Apps móviles", icono: "app", texto: "Para que tus clientes tengan tu negocio a la mano en su celular.", mensaje: "quiero cotizar una aplicación móvil." },
+  { nombre: "Desarrollo de videojuegos", corto: "Videojuegos", icono: "videojuego", texto: "Para convertir tu idea en un juego que se abre en el navegador, sin instalar nada.", mensaje: "quiero cotizar un videojuego." },
 ];
 
 export const proceso = [
@@ -64,10 +185,36 @@ export type Resena = {
   foto: string | null;
 };
 
-export const resenas: Resena[] = [
-  { ejemplo: true, estrellas: 5, texto: "[Qué problema tenía antes y qué cambió con su página nueva. Dos o tres renglones, con las palabras de tu cliente.]", nombre: "[Nombre del cliente]", negocio: "[Negocio]", servicio: "Página web", foto: null },
-  { ejemplo: true, estrellas: 5, texto: "[Cómo fue trabajar con ustedes: si contestaron rápido, si cumplieron la fecha y si le explicaron todo claro.]", nombre: "[Nombre del cliente]", negocio: "[Negocio]", servicio: "Tienda en línea", foto: null },
-  { ejemplo: true, estrellas: 5, texto: "[Un resultado que se pueda contar: más mensajes, más citas o menos horas capturando datos a mano.]", nombre: "[Nombre del cliente]", negocio: "[Negocio]", servicio: "Sistema a la medida", foto: null },
-];
+// Reseñas escritas. Mientras no haya ninguna real, solo se muestra el video.
+export const resenas: Resena[] = [];
 
-export const opcionesFormulario = ["Página web", "Tienda en línea", "Chatbot", "Sistema a la medida", "CRM", "ERP"];
+export type ResenaVideo = {
+  nombre: string;
+  puesto: string;
+  negocio: string;
+  /** Texto corto de la esquina del reproductor. */
+  etiqueta: string;
+  /** Palabras exactas del video. */
+  frase: string;
+  video: string;
+  portada: string;
+  subtitulos: string;
+  duracion: number; // segundos
+  /** Nombre del proyecto en la lista de arriba. */
+  proyecto: string;
+};
+
+export const resenaVideo: ResenaVideo = {
+  nombre: "Claudia Hernández",
+  puesto: "Head coach",
+  negocio: "Kraken Fitness",
+  etiqueta: "Kraken",
+  frase: "Se enfocan en lo que necesites y es lo que los hace diferentes.",
+  video: "/videos/resena-kraken.mp4",
+  portada: "/videos/resena-kraken.webp",
+  subtitulos: "/videos/resena-kraken.vtt",
+  duracion: 69.6,
+  proyecto: "Kraken Fitness",
+};
+
+export const opcionesFormulario = ["Página web", "Tienda en línea", "Chatbot", "Sistema a la medida", "CRM", "ERP", "Aplicación móvil", "Videojuego"];

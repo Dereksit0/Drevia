@@ -5,10 +5,10 @@ import { IconoPixel } from "./Iconos";
 import { whatsapp } from "@/lib/datos";
 
 const enlaces = [
-  ["#servicios", "Servicios"],
-  ["#proyectos", "Proyectos"],
-  ["#proceso", "Proceso"],
-  ["#contacto", "Contacto"],
+  ["/#servicios", "Servicios"],
+  ["/#proyectos", "Proyectos"],
+  ["/#proceso", "Proceso"],
+  ["/#contacto", "Contacto"],
 ];
 
 // El logo se arma cuadro por cuadro: 100 cuadros que se apagan en desorden.
@@ -21,7 +21,7 @@ export function Navegacion() {
     <div className="nav-marco">
       <div className="nav-barra">
         <div className="nav-fila">
-          <a className="nav-logo" href="#inicio" aria-label="Drevia Solutions, inicio">
+          <a className="nav-logo" href="/#inicio" aria-label="Drevia Solutions, inicio">
             <img src="/img/logo.png" alt="Drevia Solutions" width={1085} height={265} />
             <span aria-hidden="true">
               {cuadros.map((retraso, i) => (

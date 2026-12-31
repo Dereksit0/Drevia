@@ -14,7 +14,7 @@ export function Pie() {
             <strong>Servicios</strong>
             <div>
               {servicios.map((s) => (
-                <a key={s.icono} href="#servicios">
+                <a key={s.icono} href="/#servicios">
                   <span className="solo-grande">{s.nombre}</span>
                   <span className="solo-celular">{s.corto}</span>
                 </a>
@@ -33,8 +33,7 @@ export function Pie() {
         </div>
         <div className="pie-abajo">
           <span>© 2026 Drevia Solutions</span>
-          {/* Falta crear la página /aviso-de-privacidad */}
-          <a href="#inicio">Aviso de privacidad</a>
+          <a href="/aviso-de-privacidad">Aviso de privacidad</a>
         </div>
       </div>
     </footer>

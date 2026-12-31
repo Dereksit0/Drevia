@@ -1,5 +1,8 @@
 import { proyectos, type Proyecto } from "@/lib/datos";
 
+/** Cuántos proyectos salen en la página de inicio. En /proyectos salen todos. */
+const EN_INICIO = 6;
+
 function Dispositivos({ proyecto, indice }: { proyecto: Proyecto; indice: number }) {
   const retraso = { animationDelay: `-${(indice * 1.3).toFixed(1)}s` };
   return (
@@ -29,6 +32,25 @@ function Dispositivos({ proyecto, indice }: { proyecto: Proyecto; indice: number
   );
 }
 
+export function TarjetaProyecto({ proyecto, indice }: { proyecto: Proyecto; indice: number }) {
+  return (
+    <article className="proyecto">
+      <Dispositivos proyecto={proyecto} indice={indice} />
+      <div className="proyecto-texto">
+        <span className="proyecto-numero">/{String(indice + 1).padStart(2, "0")}</span>
+        <h3>{proyecto.nombre}</h3>
+        <p>{proyecto.descripcion}</p>
+        <p className="proyecto-dato">{proyecto.dato}</p>
+        {proyecto.enlace && (
+          <a className="proyecto-enlace" href={proyecto.enlace} target="_blank" rel="noopener">
+            Abrir proyecto<span className="oculto"> {proyecto.nombre} (se abre en otra pestaña)</span>
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export function Proyectos() {
   return (
     <section id="proyectos" className="proyectos">
@@ -37,26 +59,13 @@ export function Proyectos() {
           <h2>Proyectos que ya están trabajando.</h2>
           <p>Negocios reales, en línea hoy. Abre cualquiera y úsalo como lo haría su cliente.</p>
         </div>
-        <div className="proyectos-lista" role="region" aria-label="Todos los proyectos" tabIndex={0}>
-          {proyectos.map((proyecto, i) => (
-            <article className="proyecto" key={i}>
-              <Dispositivos proyecto={proyecto} indice={i} />
-              <div className="proyecto-texto">
-                <span className="proyecto-numero">/{String(i + 1).padStart(2, "0")}</span>
-                <h3>{proyecto.nombre}</h3>
-                <p>{proyecto.descripcion}</p>
-                <p className="proyecto-dato">{proyecto.dato}</p>
-                {proyecto.enlace && (
-                  <a className="proyecto-enlace" href={proyecto.enlace} target="_blank" rel="noopener">
-                    Abrir proyecto<span className="oculto"> {proyecto.nombre} (se abre en otra pestaña)</span>
-                  </a>
-                )}
-              </div>
-            </article>
+        <div className="proyectos-lista" role="region" aria-label="Proyectos destacados" tabIndex={0}>
+          {proyectos.slice(0, EN_INICIO).map((proyecto, i) => (
+            <TarjetaProyecto key={proyecto.dominio} proyecto={proyecto} indice={i} />
           ))}
         </div>
         <div className="proyectos-todos">
-          <a className="px ghost boton boton-oscuro" href="#proyectos">Ver todos los proyectos</a>
+          <a className="px ghost boton boton-oscuro" href="/proyectos">Ver todos los proyectos</a>
         </div>
       </div>
     </section>

@@ -6,3 +6,5 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .vercel
+# Video original (81 MB): solo se publica la versión comprimida
+public/videos/videorese*.mp4

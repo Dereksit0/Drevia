@@ -73,6 +73,7 @@ export function Contacto() {
                 <textarea id="mensaje" name="mensaje" rows={4} placeholder="Cuéntanos de tu negocio" />
               </div>
               <button className="px btn" type="submit">Pedir mi cotización</button>
+              <p className="formulario-aviso">Drevia Solutions (Puebla, México) usa tu nombre, tu WhatsApp y tu mensaje solo para responderte y cotizar. Cómo limitar su uso y ejercer tus derechos: <a href="/aviso-de-privacidad">aviso de privacidad</a>.</p>
             </form>
           )}
         </div>
