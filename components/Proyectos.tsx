@@ -1,4 +1,4 @@
-import type { Proyecto } from "@/lib/datos";
+import { chica, tamanos, type Proyecto } from "@/lib/datos";
 
 function Dispositivos({ proyecto, indice }: { proyecto: Proyecto; indice: number }) {
   const retraso = { animationDelay: `-${(indice * 1.3).toFixed(1)}s` };
@@ -8,7 +8,7 @@ function Dispositivos({ proyecto, indice }: { proyecto: Proyecto; indice: number
       <div className="laptop flota" style={retraso}>
         <div className="laptop-tapa">
           {proyecto.computadora ? (
-            <img className="laptop-pantalla" src={proyecto.computadora} alt={`${proyecto.nombre} en computadora`} loading="lazy" />
+            <img className="laptop-pantalla" src={proyecto.computadora} srcSet={tamanos(proyecto.computadora)} sizes="(max-width: 767px) 80vw, 340px" alt={`${proyecto.nombre} en computadora`} loading="lazy" />
           ) : (
             <div className="laptop-pantalla espacio">Computadora</div>
           )}
@@ -18,7 +18,7 @@ function Dispositivos({ proyecto, indice }: { proyecto: Proyecto; indice: number
       <div className="telefono flota" style={retraso}>
         <div className="telefono-marco">
           {proyecto.celular ? (
-            <img className="telefono-pantalla" src={proyecto.celular} alt={`${proyecto.nombre} en celular`} loading="lazy" />
+            <img className="telefono-pantalla" src={chica(proyecto.celular, 360)} alt={`${proyecto.nombre} en celular`} loading="lazy" />
           ) : (
             <div className="telefono-pantalla espacio">Celular</div>
           )}

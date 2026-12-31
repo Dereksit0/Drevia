@@ -1,11 +1,11 @@
-import { servicios, whatsapp } from "@/lib/datos";
+import { servicios } from "@/lib/datos";
 
 export function Servicios() {
   return (
     <section id="servicios" className="servicios">
       <div className="marco">
         <h2>¿Qué necesita tu negocio?</h2>
-        <p className="bajada">Elige una opción y te abrimos WhatsApp con el mensaje ya escrito.</p>
+        <p className="bajada">Elige una opción y empieza tu cotización.</p>
         <div className="servicios-lista">
           {servicios.map((s) => (
             <div className="servicio" key={s.icono}>
@@ -13,7 +13,7 @@ export function Servicios() {
               <div className="servicio-texto">
                 <h3>{s.nombre}</h3>
                 <p>{s.texto}</p>
-                <a href={whatsapp(s.mensaje)}>Quiero esto<span className="oculto">: {s.nombre}</span></a>
+                <a href="#contacto" data-servicio={s.opcion}>Quiero esto<span className="oculto">: {s.nombre}</span></a>
               </div>
             </div>
           ))}

@@ -4,6 +4,7 @@ import { Pie } from "@/components/Pie";
 import { contacto } from "@/lib/datos";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/aviso-de-privacidad" },
   title: "Aviso de privacidad | Drevia Solutions",
   description: "Qué datos personales recibe Drevia Solutions, para qué los usa y cómo puedes ejercer tus derechos.",
 };

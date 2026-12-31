@@ -57,8 +57,6 @@ export function Pixeles({ borde, desfase, desfaseCelular }: {
 
     const imagen = new Image();
     const parches = new Image();
-    imagen.src = `/img/cubos-${borde}-borde.webp`;
-    parches.src = `/img/pixeles-${borde}.webp`;
 
     // Qué cubo de la imagen ocupa cada lugar. Cambia cuando dos vecinos se mueven.
     const lugar = muro.map(() => Array.from({ length: COLUMNAS }, (_, c) => c));
@@ -71,6 +69,9 @@ export function Pixeles({ borde, desfase, desfaseCelular }: {
 
     const quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
     const celular = window.matchMedia("(max-width: 767px)");
+    // En celular basta la copia chica: "medida" convierte las coordenadas de la original.
+    const archivo = celular.matches ? `${borde}-borde-celular` : `${borde}-borde`;
+    let medida = 1;
     let visible = false;
     let cuadro = 0;
     let anterior = 0;
@@ -84,7 +85,7 @@ export function Pixeles({ borde, desfase, desfaseCelular }: {
         ctx.fillStyle = `rgb(0 8 20 / ${0.5 * alto})`;
         ctx.fillRect(x - lado / 2 + 7 * alto, y - lado / 2 + 10 * alto, lado, lado);
       }
-      ctx.drawImage(imagen, c * CUBO, INICIO_Y + f * CUBO, 58, 58, x - lado / 2, y - lado / 2, lado, lado);
+      ctx.drawImage(imagen, c * CUBO * medida, (INICIO_Y + f * CUBO) * medida, 58 * medida, 58 * medida, x - lado / 2, y - lado / 2, lado, lado);
       if (alto > 0) {
         ctx.fillStyle = `rgb(127 230 246 / ${0.2 * alto})`;
         ctx.fillRect(x - lado / 2, y - lado / 2, lado, lado);
@@ -125,7 +126,7 @@ export function Pixeles({ borde, desfase, desfaseCelular }: {
       sueltos.forEach(([c, f, x, y, w, h], i) => {
         const fase = t * 1.1 + i * 1.9;
         ctx.drawImage(parches, i * PARCHE, 0, PARCHE, PARCHE, c * CUBO - 4, INICIO_Y + f * CUBO - 4, PARCHE, PARCHE);
-        ctx.drawImage(imagen, x, y, w, h, x + Math.sin(fase * 0.7) * 5, y + Math.sin(fase) * 13, w, h);
+        ctx.drawImage(imagen, x * medida, y * medida, w * medida, h * medida, x + Math.sin(fase * 0.7) * 5, y + Math.sin(fase) * 13, w, h);
       });
 
       const levantados: [number, number, number][] = [];
@@ -197,11 +198,22 @@ export function Pixeles({ borde, desfase, desfaseCelular }: {
 
     // Solo trabaja mientras se ve en pantalla.
     const observador = new IntersectionObserver(([e]) => { visible = e.isIntersecting; revisar(); });
-    Promise.all([imagen.decode(), parches.decode()]).then(() => { if (vivo) observador.observe(canvas); }).catch(() => {});
+    // La animación espera a que la página termine de cargar.
+    const empezar = () => {
+      imagen.src = `/img/cubos-${archivo}.webp`;
+      parches.src = `/img/pixeles-${borde}.webp`;
+      Promise.all([imagen.decode(), parches.decode()]).then(() => {
+        medida = imagen.naturalWidth / ANCHO;
+        if (vivo) observador.observe(canvas);
+      }).catch(() => {});
+    };
+    if (document.readyState === "complete") empezar();
+    else window.addEventListener("load", empezar, { once: true });
     quieto.addEventListener("change", revisar);
 
     return () => {
       vivo = false;
+      window.removeEventListener("load", empezar);
       cancelAnimationFrame(cuadro);
       observador.disconnect();
       quieto.removeEventListener("change", revisar);

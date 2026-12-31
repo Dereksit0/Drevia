@@ -1,7 +1,7 @@
 import { Estrella } from "./Iconos";
 import { Pixeles } from "./Pixeles";
 import { VideoResena } from "./VideoResena";
-import { proyectos, resenas, resenaVideo, whatsapp } from "@/lib/datos";
+import { chica, proyectos, resenas, resenaVideo } from "@/lib/datos";
 
 export function Resenas() {
   const proyecto = proyectos.find((p) => p.nombre === resenaVideo.proyecto);
@@ -12,10 +12,10 @@ export function Resenas() {
         <h2>Lo que dicen nuestros clientes</h2>
         <VideoResena resena={resenaVideo}>
           <div className="resena-video-pie">
-            <a className="px btn boton" href={whatsapp("vi la reseña de Kraken Fitness y quiero algo así para mi negocio.")}>Quiero algo así</a>
+            <a className="px btn boton" href="#contacto" data-servicio="Página web">Quiero algo así</a>
             {proyecto?.computadora && proyecto.enlace && (
               <a className="resena-video-proyecto" href={proyecto.enlace} target="_blank" rel="noopener">
-                <img src={proyecto.computadora} alt="" width={1600} height={1000} loading="lazy" />
+                <img src={chica(proyecto.computadora, 640)} alt="" width={1600} height={1000} loading="lazy" />
                 <span>Ver la página de Kraken<span className="oculto"> (se abre en otra pestaña)</span></span>
               </a>
             )}

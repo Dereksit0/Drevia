@@ -7,7 +7,7 @@ export function Pie() {
       <div className="marco">
         <div className="pie-arriba">
           <div className="pie-marca">
-            <img src="/img/logo.png" alt="Drevia Solutions" width={1085} height={265} />
+            <img src="/img/logo.webp" alt="Drevia Solutions" width={1085} height={265} />
             <p>Puebla, México</p>
           </div>
           <div className="pie-servicios">

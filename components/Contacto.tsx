@@ -69,8 +69,8 @@ function Campo({ id, etiqueta, opcional, error, children }: { id: string; etique
   );
 }
 
-function Opciones({ nombre, pregunta, nota, opciones, varias, error, alCambiar }: {
-  nombre: string; pregunta: string; nota?: string; opciones: string[]; varias?: boolean; error?: string; alCambiar?: (v: string) => void;
+function Opciones({ nombre, pregunta, nota, opciones, varias, elegida, error, alCambiar }: {
+  nombre: string; pregunta: string; nota?: string; opciones: string[]; varias?: boolean; elegida?: string; error?: string; alCambiar?: (v: string) => void;
 }) {
   return (
     <fieldset className="campo opciones" aria-describedby={error ? `error-${nombre}` : undefined}>
@@ -78,7 +78,7 @@ function Opciones({ nombre, pregunta, nota, opciones, varias, error, alCambiar }
       <div>
         {opciones.map((o) => (
           <label key={o}>
-            <input type={varias ? "checkbox" : "radio"} name={nombre} value={o} aria-invalid={error ? true : undefined} onChange={() => alCambiar?.(o)} />
+            <input type={varias ? "checkbox" : "radio"} name={nombre} value={o} checked={elegida === undefined ? undefined : elegida === o} aria-invalid={error ? true : undefined} onChange={() => alCambiar?.(o)} />
             <span>{o}</span>
           </label>
         ))}
@@ -104,6 +104,20 @@ export function Contacto() {
     destino?.focus({ preventScroll: true });
     if (destino && destino.getBoundingClientRect().top < 0) destino.closest(".formulario")?.scrollIntoView({ block: "start" });
   }, [paso, enlace]);
+
+  // Los botones "Quiero esto" traen aquí con su servicio ya elegido.
+  useEffect(() => {
+    const elegir = (e: MouseEvent) => {
+      const opcion = (e.target as Element).closest<HTMLElement>("[data-servicio]")?.dataset.servicio;
+      if (!opcion) return;
+      setServicio(opcion);
+      setErrores({});
+      setEnlace(null);
+      setPaso(0);
+    };
+    document.addEventListener("click", elegir);
+    return () => document.removeEventListener("click", elegir);
+  }, []);
 
   const ir = (n: number) => {
     movido.current = true;
@@ -149,12 +163,11 @@ export function Contacto() {
             <h2>Cuéntanos tu proyecto</h2>
             <p>Dinos qué necesitas y te respondemos por WhatsApp con los siguientes pasos.</p>
           </div>
-          <a className="px ghost boton boton-noche contacto-whatsapp" href={whatsapp("quiero cotizar un proyecto.")}>Prefiero escribir por WhatsApp</a>
           <p className="contacto-datos">
             {contacto.telefono}<br />
             <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
           </p>
-          <img className="contacto-icono" src="/img/icono.png" alt="" width={580} height={513} />
+          <img className="contacto-icono" src="/img/icono.png" loading="lazy" alt="" width={580} height={513} />
         </div>
         <div className="formulario">
           {enlace && (
@@ -174,7 +187,7 @@ export function Contacto() {
             </div>
 
             <div className="formulario-paso" hidden={paso !== 0}>
-              <Opciones nombre="servicio" pregunta="¿Qué necesitas?" opciones={formulario.servicios} error={errores.servicio} alCambiar={setServicio} />
+              <Opciones nombre="servicio" pregunta="¿Qué necesitas?" opciones={formulario.servicios} elegida={servicio} error={errores.servicio} alCambiar={setServicio} />
               {funciones.length > 0 && (
                 <Opciones key={servicio} nombre="funciones" pregunta="¿Qué debe incluir?" nota="elige las que apliquen" opciones={funciones} varias />
               )}

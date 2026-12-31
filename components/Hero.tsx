@@ -1,12 +1,13 @@
 import { Carrusel } from "./Carrusel";
-import { IconoWhatsApp } from "./Iconos";
 import { Navegacion } from "./Navegacion";
 import { Pixeles } from "./Pixeles";
-import { whatsapp } from "@/lib/datos";
 
 export function Hero() {
   return (
     <header id="inicio" className="hero">
+      {/* Los cubos son lo más grande que se ve al entrar: se piden antes que las capturas. */}
+      <link rel="preload" as="image" href="/img/cubos-hero-borde-celular.webp" media="(max-width: 767px)" fetchPriority="high" />
+      <link rel="preload" as="image" href="/img/cubos-hero-borde.webp" media="(min-width: 768px)" fetchPriority="high" />
       <div className="hero-borde" aria-hidden="true">
         <Pixeles borde="hero" desfase={0} desfaseCelular={-420} />
       </div>
@@ -22,16 +23,13 @@ export function Hero() {
           <p className="solo-grande">Somos Drevia, agencia de desarrollo de software en Puebla. Diseñamos y programamos lo que tu negocio necesita.</p>
           <p className="solo-celular">Agencia de software en Puebla. Diseñamos y programamos lo que necesitas.</p>
           <div className="hero-botones">
-            <a className="px btn boton" href={whatsapp("quiero cotizar un proyecto.")}>
-              <IconoWhatsApp />
-              Cotizar por WhatsApp
-            </a>
+            <a className="px btn boton" href="#contacto">Cotizar mi proyecto</a>
             <a className="px ghost boton boton-noche" href="/proyectos">Ver proyectos</a>
           </div>
         </div>
         <Carrusel />
         <div className="hero-hablemos">
-          <a className="px btn" href={whatsapp("quiero platicar de mi proyecto.")}>Hablemos de tu proyecto</a>
+          <a className="px btn" href="#contacto">Hablemos de tu proyecto</a>
         </div>
         <div className="hero-aire" aria-hidden="true" />
       </div>

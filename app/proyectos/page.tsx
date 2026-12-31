@@ -5,6 +5,7 @@ import { TarjetaProyecto } from "@/components/Proyectos";
 import { proyectos } from "@/lib/datos";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/proyectos" },
   title: "Proyectos | Drevia Solutions",
   description: "Páginas web, tiendas en línea y sistemas que hemos diseñado y programado en Drevia Solutions.",
 };

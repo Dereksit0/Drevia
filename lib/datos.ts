@@ -25,8 +25,16 @@ export type Proyecto = {
   celular: string | null; // 720 × 1504 px (9:18.8)
 };
 
+/** Copia ligera de una captura. Las copias están en /public/proyectos/chicas: 640 y 960 px (computadora) y 360 px (celular). */
+export const chica = (captura: string, ancho: 360 | 640 | 960) =>
+  captura.replace("/proyectos/", "/proyectos/chicas/").replace(".webp", `-${ancho}.webp`);
+
+/** El navegador elige el tamaño según la pantalla. */
+export const tamanos = (captura: string) =>
+  `${chica(captura, 640)} 640w, ${chica(captura, 960)} 960w, ${captura} 1600w`;
+
 // Los datos salen de lo que cada negocio publica en su propio sitio (30 de diciembre de 2026).
-// Los primeros 6 aparecen en la página de inicio; todos aparecen en el carrusel y en /proyectos.
+// Todos aparecen en el carrusel del inicio y en /proyectos.
 export const proyectos: Proyecto[] = [
   {
     nombre: "OLA Inmuebles",
@@ -156,15 +164,16 @@ export const proyectos: Proyecto[] = [
   },
 ];
 
+/** "opcion" es la respuesta que se marca en el formulario al elegir "Quiero esto". */
 export const servicios = [
-  { nombre: "Páginas web", corto: "Páginas web", icono: "web", texto: "Para que te encuentren, te entiendan y te escriban.", mensaje: "quiero cotizar una página web." },
-  { nombre: "Tiendas en línea", corto: "Tiendas en línea", icono: "tienda", texto: "Para vender a cualquier hora, aunque el local esté cerrado.", mensaje: "quiero cotizar una tienda en línea." },
-  { nombre: "Chatbots", corto: "Chatbots", icono: "chatbot", texto: "Para contestar al momento las preguntas de siempre.", mensaje: "quiero cotizar un chatbot." },
-  { nombre: "Sistemas a la medida", corto: "Sistemas", icono: "sistema", texto: "Para dejar el Excel y trabajar como tu negocio funciona.", mensaje: "quiero cotizar un sistema a la medida." },
-  { nombre: "CRM", corto: "CRM", icono: "crm", texto: "Para saber quién te preguntó y darle seguimiento.", mensaje: "quiero cotizar un CRM." },
-  { nombre: "ERP", corto: "ERP", icono: "erp", texto: "Para ver ventas, compras e inventario en un solo lugar.", mensaje: "quiero cotizar un ERP." },
-  { nombre: "Aplicaciones móviles", corto: "Apps móviles", icono: "app", texto: "Para que tus clientes tengan tu negocio a la mano en su celular.", mensaje: "quiero cotizar una aplicación móvil." },
-  { nombre: "Desarrollo de videojuegos", corto: "Videojuegos", icono: "videojuego", texto: "Para convertir tu idea en un juego que se abre en el navegador, sin instalar nada.", mensaje: "quiero cotizar un videojuego." },
+  { nombre: "Páginas web", corto: "Páginas web", icono: "web", texto: "Para que te encuentren, te entiendan y te escriban.", opcion: "Página web" },
+  { nombre: "Tiendas en línea", corto: "Tiendas en línea", icono: "tienda", texto: "Para vender a cualquier hora, aunque el local esté cerrado.", opcion: "Tienda en línea" },
+  { nombre: "Chatbots", corto: "Chatbots", icono: "chatbot", texto: "Para contestar al momento las preguntas de siempre.", opcion: "Chatbot" },
+  { nombre: "Sistemas a la medida", corto: "Sistemas", icono: "sistema", texto: "Para dejar el Excel y trabajar como tu negocio funciona.", opcion: "Sistema a la medida" },
+  { nombre: "CRM", corto: "CRM", icono: "crm", texto: "Para saber quién te preguntó y darle seguimiento.", opcion: "CRM" },
+  { nombre: "ERP", corto: "ERP", icono: "erp", texto: "Para ver ventas, compras e inventario en un solo lugar.", opcion: "ERP" },
+  { nombre: "Aplicaciones móviles", corto: "Apps móviles", icono: "app", texto: "Para que tus clientes tengan tu negocio a la mano en su celular.", opcion: "Aplicación móvil" },
+  { nombre: "Desarrollo de videojuegos", corto: "Videojuegos", icono: "videojuego", texto: "Para convertir tu idea en un juego que se abre en el navegador, sin instalar nada.", opcion: "Videojuego" },
 ];
 
 export const proceso = [
