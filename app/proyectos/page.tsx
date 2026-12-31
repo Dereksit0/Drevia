@@ -6,7 +6,7 @@ import { proyectos } from "@/lib/datos";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/proyectos" },
-  title: "Proyectos | Drevia Solutions",
+  title: "Proyectos: páginas web, tiendas y sistemas | Drevia Solutions",
   description: "Páginas web, tiendas en línea y sistemas que hemos diseñado y programado en Drevia Solutions.",
 };
 

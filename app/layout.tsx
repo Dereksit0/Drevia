@@ -25,8 +25,8 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://dreviasolutions.com"),
   title: "Drevia Solutions | Páginas web, tiendas y sistemas en Puebla",
   description:
-    "Agencia de desarrollo de software en Puebla. Diseñamos y programamos páginas web, tiendas en línea, chatbots, sistemas a la medida, CRM y ERP.",
-  openGraph: { type: "website", siteName: "Drevia Solutions", locale: "es_MX" },
+    "Agencia de desarrollo de software en Puebla. Hacemos páginas web, tiendas en línea, chatbots, apps, CRM y sistemas a la medida. Cotiza por WhatsApp.",
+  openGraph: { type: "website", url: "./", siteName: "Drevia Solutions", locale: "es_MX" },
 };
 
 export const viewport: Viewport = { themeColor: "#001A33" };
