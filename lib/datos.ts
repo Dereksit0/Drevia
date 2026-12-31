@@ -200,6 +200,8 @@ export type ResenaVideo = {
   portada: string;
   subtitulos: string;
   duracion: number; // segundos
+  /** Frases exactas y el segundo en que las dice. */
+  momentos: { segundo: number; hasta: number; texto: string }[];
   /** Nombre del proyecto en la lista de arriba. */
   proyecto: string;
 };
@@ -214,7 +216,36 @@ export const resenaVideo: ResenaVideo = {
   portada: "/videos/resena-kraken.webp",
   subtitulos: "/videos/resena-kraken.vtt",
   duracion: 69.6,
+  momentos: [
+    { segundo: 16.4, hasta: 22.2, texto: "Crean una página desde cero" },
+    { segundo: 39.7, hasta: 43, texto: "La facilidad con la que entendieron mi mercado" },
+    { segundo: 62.9, hasta: 69.7, texto: "El tiempo de entrega fue muy rápido" },
+  ],
   proyecto: "Kraken Fitness",
 };
 
-export const opcionesFormulario = ["Página web", "Tienda en línea", "Chatbot", "Sistema a la medida", "CRM", "ERP", "Aplicación móvil", "Videojuego"];
+/** Preguntas del formulario de contacto. "funciones" cambia según el servicio elegido. */
+export const formulario: {
+  servicios: string[];
+  funciones: Record<string, string[]>;
+  situaciones: string[];
+  material: string[];
+  tiempos: string[];
+  inversiones: string[];
+} = {
+  servicios: ["Página web", "Tienda en línea", "Chatbot", "Sistema a la medida", "CRM", "ERP", "Aplicación móvil", "Videojuego", "Necesito orientación"],
+  funciones: {
+    "Página web": ["Mostrar servicios", "Catálogo", "Agendar citas", "Contacto por WhatsApp", "Blog", "Varios idiomas"],
+    "Tienda en línea": ["Pago con tarjeta", "Envíos", "Control de inventario", "Cupones", "Cuentas de clientes", "Facturación"],
+    "Chatbot": ["Responder dudas", "Agendar citas", "Tomar pedidos", "Atender por WhatsApp", "Atender en mi página", "Pasar con una persona"],
+    "Sistema a la medida": ["Usuarios y permisos", "Reportes", "Inventario", "Citas o agenda", "Cobros", "Conectar con otro sistema"],
+    "CRM": ["Registro de clientes", "Seguimiento de ventas", "Cotizaciones", "Recordatorios", "WhatsApp", "Reportes"],
+    "ERP": ["Ventas", "Compras", "Inventario", "Finanzas", "Personal", "Facturación", "Varias sucursales"],
+    "Aplicación móvil": ["Android", "iPhone", "Cuentas de usuario", "Pagos", "Notificaciones", "Uso sin internet"],
+    "Videojuego": ["Celular", "Computadora", "Navegador", "Varios jugadores", "Educativo", "Promocional"],
+  },
+  situaciones: ["Empiezo desde cero", "Ya tengo algo y quiero mejorarlo", "Quiero reemplazar lo que uso"],
+  material: ["Logo", "Textos", "Fotos", "Dominio", "Lista de productos o servicios"],
+  tiempos: ["Lo antes posible", "En 1 mes", "En 2 o 3 meses", "Solo estoy explorando"],
+  inversiones: ["Menos de $10,000", "$10,000 a $25,000", "$25,000 a $60,000", "Más de $60,000", "Aún no lo sé"],
+};

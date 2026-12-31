@@ -10,28 +10,17 @@ export function Resenas() {
     <section id="testimonios" className="resenas">
       <div className="marco">
         <h2>Lo que dicen nuestros clientes</h2>
-        <div className="resena-video">
-          <VideoResena resena={resenaVideo} />
-          <div className="resena-video-texto">
-            <blockquote>“{resenaVideo.frase}”</blockquote>
-            <p>
-              <strong>{resenaVideo.nombre}</strong><br />
-              {resenaVideo.puesto}, {resenaVideo.negocio}
-            </p>
-            {proyecto?.computadora && proyecto.enlace && (
-              <div className="resena-video-proyecto">
-                <img src={proyecto.computadora} alt={`Página de ${proyecto.nombre}`} width={1600} height={1000} loading="lazy" />
-                <div>
-                  <strong>La página de la que habla</strong>
-                  <a className="proyecto-enlace" href={proyecto.enlace} target="_blank" rel="noopener">
-                    Abrir proyecto<span className="oculto"> {proyecto.nombre} (se abre en otra pestaña)</span>
-                  </a>
-                </div>
-              </div>
-            )}
+        <VideoResena resena={resenaVideo}>
+          <div className="resena-video-pie">
             <a className="px btn boton" href={whatsapp("vi la reseña de Kraken Fitness y quiero algo así para mi negocio.")}>Quiero algo así</a>
+            {proyecto?.computadora && proyecto.enlace && (
+              <a className="resena-video-proyecto" href={proyecto.enlace} target="_blank" rel="noopener">
+                <img src={proyecto.computadora} alt="" width={1600} height={1000} loading="lazy" />
+                <span>Ver la página de Kraken<span className="oculto"> (se abre en otra pestaña)</span></span>
+              </a>
+            )}
           </div>
-        </div>
+        </VideoResena>
         {resenas.length > 0 && (
           <div className="resenas-lista" role="region" aria-label="Testimonios" tabIndex={0}>
             {resenas.map((r, i) => (

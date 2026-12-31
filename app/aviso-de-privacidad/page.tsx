@@ -28,10 +28,10 @@ export default function AvisoDePrivacidad() {
           <ul>
             <li>Tu nombre.</li>
             <li>Tu número de WhatsApp.</li>
-            <li>El servicio que te interesa.</li>
-            <li>Lo que decidas contarnos en tu mensaje.</li>
+            <li>El nombre y el giro de tu negocio y, si la compartes, tu página o tus redes.</li>
+            <li>Los datos de tu proyecto: el servicio que te interesa, qué quieres lograr, qué debe incluir, qué tienes listo, para cuándo lo necesitas y cuánto piensas invertir.</li>
           </ul>
-          <p>No pedimos datos personales sensibles, como los de salud, ni datos bancarios. Te pedimos no incluirlos en tu mensaje.</p>
+          <p>No pedimos datos personales sensibles, como los de salud, ni datos bancarios. Te pedimos no incluirlos en tus respuestas.</p>
 
           <h2>Cómo los recibimos</h2>
           <p>El formulario de esta página no guarda tus datos en una base de datos nuestra. Al enviarlo se abre WhatsApp con tu mensaje escrito, y lo recibimos solo si tú lo mandas. También podemos recibir tus datos si nos escribes por correo o por redes sociales.</p>

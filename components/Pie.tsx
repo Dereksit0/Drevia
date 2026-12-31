@@ -1,4 +1,4 @@
-import { IconoFacebook, IconoInstagram } from "./Iconos";
+import { IconoCorreo, IconoFacebook, IconoInstagram, LogoWhatsApp } from "./Iconos";
 import { contacto, servicios } from "@/lib/datos";
 
 export function Pie() {
@@ -23,9 +23,10 @@ export function Pie() {
           </div>
           <div className="pie-contacto">
             <strong>Contacto</strong>
-            <a href={`https://wa.me/${contacto.whatsapp}`}>WhatsApp {contacto.telefono}</a>
             <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
             <div className="pie-redes">
+              <a className="px" href={`https://wa.me/${contacto.whatsapp}`} aria-label="WhatsApp de Drevia"><LogoWhatsApp /></a>
+              <a className="px" href={`mailto:${contacto.correo}`} aria-label="Enviar un correo a Drevia"><IconoCorreo /></a>
               <a className="px" href={contacto.instagram} aria-label="Instagram de Drevia"><IconoInstagram /></a>
               <a className="px" href={contacto.facebook} aria-label="Facebook de Drevia"><IconoFacebook /></a>
             </div>
