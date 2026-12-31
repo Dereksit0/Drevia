@@ -4,6 +4,7 @@ import { Hero } from "@/components/Hero";
 import { FijoCelular } from "@/components/FijoCelular";
 import { Pie } from "@/components/Pie";
 import { Proceso } from "@/components/Proceso";
+import { Proyectos } from "@/components/Proyectos";
 import { Resenas } from "@/components/Resenas";
 import { Servicios } from "@/components/Servicios";
 import { contacto, servicios } from "@/lib/datos";
@@ -38,6 +39,7 @@ export default function Inicio() {
       <Hero />
       <div className="contenido">
         <main>
+          <Proyectos />
           <Servicios />
           <Proceso />
           <Resenas />

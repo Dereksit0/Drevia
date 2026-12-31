@@ -5,6 +5,7 @@ const config: NextConfig = {
   async redirects() {
     return [
       { source: "/casos/:resto*", destination: "/proyectos", permanent: true },
+      { source: "/servicios/:resto*", destination: "/#servicios", permanent: true },
       { source: "/privacidad", destination: "/aviso-de-privacidad", permanent: true },
       // Todavía no hay página de términos: cámbialo cuando exista.
       { source: "/terminos", destination: "/", permanent: false },

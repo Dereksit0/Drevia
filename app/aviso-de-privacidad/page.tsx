@@ -23,7 +23,7 @@ export default function AvisoDePrivacidad() {
       <main className="aviso">
         <div className="marco">
           <h2>Quién es responsable de tus datos</h2>
-          <p>Drevia Solutions, agencia de desarrollo de software en Puebla, Puebla, México, es responsable del uso y la protección de los datos personales que nos compartes. Para cualquier tema de privacidad escríbenos a {correo} o por WhatsApp al {contacto.telefono}.</p>
+          <p>Derek Ramírez Enríquez, persona física con el nombre comercial Drevia Solutions, agencia de desarrollo de software en Puebla, México, es responsable del uso y la protección de los datos personales que nos compartes. Para cualquier tema de privacidad escríbenos a {correo} o por WhatsApp al {contacto.telefono}.</p>
 
           <h2>Qué datos recibimos</h2>
           <ul>

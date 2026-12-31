@@ -34,7 +34,7 @@ export const tamanos = (captura: string) =>
   `${chica(captura, 640)} 640w, ${chica(captura, 960)} 960w, ${captura} 1600w`;
 
 // Los datos salen de lo que cada negocio publica en su propio sitio (30 de diciembre de 2026).
-// Todos aparecen en el carrusel del inicio y en /proyectos.
+// Los primeros 6 aparecen en la página de inicio; todos aparecen en el carrusel y en /proyectos.
 export const proyectos: Proyecto[] = [
   {
     nombre: "OLA Inmuebles",

@@ -24,7 +24,7 @@ export function Hero() {
           <p className="solo-celular">Agencia de software en Puebla. Diseñamos y programamos lo que necesitas.</p>
           <div className="hero-botones">
             <a className="px btn boton" href="#contacto">Cotizar mi proyecto</a>
-            <a className="px ghost boton boton-noche" href="/proyectos">Ver proyectos</a>
+            <a className="px ghost boton boton-noche" href="#proyectos">Ver proyectos</a>
           </div>
         </div>
         <Carrusel />

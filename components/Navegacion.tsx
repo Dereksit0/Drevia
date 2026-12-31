@@ -5,7 +5,7 @@ import { IconoPixel } from "./Iconos";
 
 const enlaces = [
   ["/#servicios", "Servicios"],
-  ["/proyectos", "Proyectos"],
+  ["/#proyectos", "Proyectos"],
   ["/#proceso", "Proceso"],
   ["/#contacto", "Contacto"],
 ];

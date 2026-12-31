@@ -1,4 +1,7 @@
-import { chica, tamanos, type Proyecto } from "@/lib/datos";
+import { chica, proyectos, tamanos, type Proyecto } from "@/lib/datos";
+
+/** Cuántos proyectos salen en la página de inicio. En /proyectos salen todos. */
+const EN_INICIO = 6;
 
 function Dispositivos({ proyecto, indice }: { proyecto: Proyecto; indice: number }) {
   const retraso = { animationDelay: `-${(indice * 1.3).toFixed(1)}s` };
@@ -45,5 +48,26 @@ export function TarjetaProyecto({ proyecto, indice }: { proyecto: Proyecto; indi
         )}
       </div>
     </article>
+  );
+}
+
+export function Proyectos() {
+  return (
+    <section id="proyectos" className="proyectos">
+      <div className="proyectos-marco">
+        <div className="proyectos-titulo">
+          <h2>Proyectos que ya están trabajando.</h2>
+          <p>Negocios reales, en línea hoy. Abre cualquiera y úsalo como lo haría su cliente.</p>
+        </div>
+        <div className="proyectos-lista" role="region" aria-label="Proyectos destacados" tabIndex={0}>
+          {proyectos.slice(0, EN_INICIO).map((proyecto, i) => (
+            <TarjetaProyecto key={proyecto.dominio} proyecto={proyecto} indice={i} />
+          ))}
+        </div>
+        <div className="proyectos-todos">
+          <a className="px ghost boton boton-oscuro" href="/proyectos">Ver todos los proyectos</a>
+        </div>
+      </div>
+    </section>
   );
 }
