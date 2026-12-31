@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { IconoPixel } from "./Iconos";
 
 const enlaces = [
@@ -15,6 +15,13 @@ const cuadros = Array.from({ length: 100 }, (_, n) => `${(((n * 37) % 100) / 115
 
 export function Navegacion() {
   const [abierto, setAbierto] = useState(false);
+  const [armando, setArmando] = useState(true);
+
+  // Con la animación terminada los cuadros se quitan: nada puede quedar encima del logo.
+  useEffect(() => {
+    const fin = setTimeout(() => setArmando(false), 1200);
+    return () => clearTimeout(fin);
+  }, []);
 
   return (
     <div className="nav-marco">
@@ -22,11 +29,13 @@ export function Navegacion() {
         <div className="nav-fila">
           <a className="nav-logo" href="/#inicio" aria-label="Drevia Solutions, inicio">
             <img src="/img/logo.webp" alt="Drevia Solutions" width={1085} height={265} />
-            <span aria-hidden="true">
-              {cuadros.map((retraso, i) => (
-                <i key={i} style={{ animationDelay: retraso }} />
-              ))}
-            </span>
+            {armando && (
+              <span aria-hidden="true">
+                {cuadros.map((retraso, i) => (
+                  <i key={i} style={{ animationDelay: retraso }} />
+                ))}
+              </span>
+            )}
           </a>
           <nav className="nav-enlaces" aria-label="Principal">
             {enlaces.map(([href, texto]) => (

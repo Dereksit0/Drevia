@@ -41,6 +41,10 @@ export function Pixeles({ borde, desfase, desfaseCelular }: {
     const { muro, sueltos } = bordes[borde];
     const haciaAbajo = borde === "hero";
     const fuera = haciaAbajo ? 1 : -1;
+    // Bajo el carrusel el movimiento es más calmado, para no quitarle atención a los proyectos.
+    const ritmo = haciaAbajo
+      ? { velocidad: 0.55, realce: 0.4, brillo: 0.05, cambios: 3, cadaCambio: 0.5, caidas: 4, cadaCaida: 0.9 }
+      : { velocidad: 1, realce: 1, brillo: 0.2, cambios: 12, cadaCambio: 0.09, caidas: 14, cadaCaida: 0.28 };
     const esMuro = (f: number, c: number) => muro[f]?.[(c + COLUMNAS) % COLUMNAS] === "#";
     // Las filas más oscuras se funden con el fondo: ahí el movimiento también se apaga.
     const fuerza = (f: number) => limitar(((haciaAbajo ? f : FILAS - 1 - f) - 0.5) / 4);
@@ -87,7 +91,7 @@ export function Pixeles({ borde, desfase, desfaseCelular }: {
       }
       ctx.drawImage(imagen, c * CUBO * medida, (INICIO_Y + f * CUBO) * medida, 58 * medida, 58 * medida, x - lado / 2, y - lado / 2, lado, lado);
       if (alto > 0) {
-        ctx.fillStyle = `rgb(127 230 246 / ${0.2 * alto})`;
+        ctx.fillStyle = `rgb(127 230 246 / ${ritmo.brillo * alto})`;
         ctx.fillRect(x - lado / 2, y - lado / 2, lado, lado);
       }
     };
@@ -97,19 +101,19 @@ export function Pixeles({ borde, desfase, desfaseCelular }: {
     const ola = (f: number, c: number) => {
       const x = (c / COLUMNAS) * VUELTA; // vueltas enteras: la imagen se repite sin corte
       const n = Math.sin(3 * x + f * 0.55 - t * 1.1) * Math.sin(2 * x - f * 0.4 + t * 0.7);
-      return suave(limitar((n - 0.35) / 0.6)) * fuerza(f);
+      return suave(limitar((n - 0.35) / 0.6)) * fuerza(f) * ritmo.realce;
     };
 
     const avanzar = () => {
-      if (t > siguienteCambio && cambios.length < 12) {
-        siguienteCambio = t + 0.09;
+      if (t > siguienteCambio && cambios.length < ritmo.cambios) {
+        siguienteCambio = t + ritmo.cadaCambio;
         const [f, c] = cubos[azar(cubos.length)];
         if (c + 1 < COLUMNAS && esMuro(f, c + 1) && !ocupado(f, c) && !ocupado(f, c + 1)) {
           cambios.push({ fila: f, columna: c, inicio: t });
         }
       }
-      if (t > siguienteCaida && caidas.length < 14) {
-        siguienteCaida = t + 0.28;
+      if (t > siguienteCaida && caidas.length < ritmo.caidas) {
+        siguienteCaida = t + ritmo.cadaCaida;
         const [f, c] = orilla[azar(orilla.length)];
         caidas.push({ fila: f, columna: c, inicio: t, largo: 130 + Math.random() * 170, deriva: (Math.random() - 0.5) * 50 });
       }
@@ -139,7 +143,7 @@ export function Pixeles({ borde, desfase, desfaseCelular }: {
 
       for (const { fila, columna, inicio } of cambios) {
         const p = suave(limitar((t - inicio) / 0.8));
-        const alto = Math.sin(p * Math.PI) * fuerza(fila);
+        const alto = Math.sin(p * Math.PI) * fuerza(fila) * ritmo.realce;
         const [x, y] = centro(fila, columna);
         ctx.fillStyle = `rgb(0 14 32 / ${fuerza(fila)})`;
         ctx.fillRect(x - 29, y - 29, CUBO + 58, 58);
@@ -167,7 +171,7 @@ export function Pixeles({ borde, desfase, desfaseCelular }: {
       const paso = ahora - anterior;
       if (paso < 30) return; // unos 30 cuadros por segundo bastan
       anterior = ahora;
-      t += Math.min(paso, 100) / 1000;
+      t += (Math.min(paso, 100) / 1000) * ritmo.velocidad;
       avanzar();
 
       const w = canvas.clientWidth;

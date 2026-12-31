@@ -59,7 +59,9 @@ strong { font-weight: 600; }
 .nav-logo { position: relative; display: block; width: 172px; height: 42px; flex: none; }
 .nav-logo img { width: 100%; height: 100%; }
 .nav-logo span { position: absolute; inset: 0; display: grid; grid-template: repeat(5, minmax(0, 1fr)) / repeat(20, minmax(0, 1fr)); }
-.nav-logo i { background: var(--noche-2); opacity: 0; animation: armar 0.12s steps(1, end) both; }
+/* Se ocultan con visibility, no con opacity: en celular algunos cuadros se quedaban encima del logo.
+   Al terminar, Navegacion.tsx los quita de la página. */
+.nav-logo i { background: var(--noche-2); visibility: hidden; animation: armar 0.12s steps(1, end) both; }
 .nav-enlaces { display: flex; gap: 32px; font-size: 16px; font-weight: 500; }
 .nav-enlaces a { color: var(--blanco); text-decoration: none; padding: 10px 0; }
 .nav-enlaces a:hover, .nav-desplegado a:hover { color: var(--cian); }
@@ -493,7 +495,7 @@ a.ventana:focus-visible { outline: 4px solid var(--cian); outline-offset: -4px; 
 
 /* ---------- Movimiento ---------- */
 @keyframes parpadeo { 50% { opacity: 0.2; } }
-@keyframes armar { from { opacity: 1; } to { opacity: 0; } }
+@keyframes armar { from { visibility: visible; } to { visibility: hidden; } }
 @keyframes flotar { from { transform: translateY(0); } to { transform: translateY(-9px); } }
 @keyframes cubo { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-22px) rotate(7deg); } }
 
