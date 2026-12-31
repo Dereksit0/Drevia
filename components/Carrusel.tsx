@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { IconoPixel } from "./Iconos";
 import { proyectos } from "@/lib/datos";
 
@@ -20,13 +20,7 @@ const ESPERA = 90; // ms sobre la ventana antes de enfocarla, para que no parpad
 export function Carrusel() {
   const pista = useRef<HTMLDivElement>(null);
   const mover = useRef<(pasos: number) => void>(() => {});
-  const [pausado, setPausado] = useState(false);
-  const pausa = useRef(false);
   const n = proyectos.length;
-
-  useEffect(() => {
-    pausa.current = pausado;
-  }, [pausado]);
 
   useEffect(() => {
     const el = pista.current;
@@ -60,7 +54,7 @@ export function Carrusel() {
       if (!ancho) return;
       const paso = ancho + (ancho < 340 ? 12 : 20);
       const radio = ancho * RADIO;
-      if (!menosMovimiento.matches && !pausa.current && !encima && !arrastre) meta -= dt * VELOCIDAD;
+      if (!menosMovimiento.matches && !encima && !arrastre) meta -= dt * VELOCIDAD;
       actual = menosMovimiento.matches ? meta : actual + (meta - actual) * (1 - Math.exp(-dt * (arrastre ? 18 : 5)));
       const enfocada = !arrastre && candidata >= 0 && t - desde > ESPERA ? candidata : -1;
       const suavizar = menosMovimiento.matches ? 1 : 1 - Math.exp(-dt * 11);
@@ -129,9 +123,6 @@ export function Carrusel() {
       <div className="carrusel-controles">
         <button className="px ghost carrusel-flecha" type="button" aria-label="Proyecto anterior" onClick={() => mover.current(1)}>
           <IconoPixel nombre="atras" />
-        </button>
-        <button className="px ghost carrusel-pausa" type="button" aria-label={pausado ? "Reanudar el carrusel" : "Pausar el carrusel"} onClick={() => setPausado(!pausado)}>
-          <IconoPixel nombre={pausado ? "reanudar" : "pausa"} />
         </button>
         <button className="px ghost carrusel-flecha" type="button" aria-label="Proyecto siguiente" onClick={() => mover.current(-1)}>
           <IconoPixel nombre="adelante" />

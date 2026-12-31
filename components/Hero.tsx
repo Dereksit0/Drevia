@@ -26,7 +26,7 @@ export function Hero() {
               <IconoWhatsApp />
               Cotizar por WhatsApp
             </a>
-            <a className="px ghost boton boton-noche" href="#proyectos">Ver proyectos</a>
+            <a className="px ghost boton boton-noche" href="/proyectos">Ver proyectos</a>
           </div>
         </div>
         <Carrusel />

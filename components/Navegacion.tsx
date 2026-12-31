@@ -6,7 +6,7 @@ import { whatsapp } from "@/lib/datos";
 
 const enlaces = [
   ["/#servicios", "Servicios"],
-  ["/#proyectos", "Proyectos"],
+  ["/proyectos", "Proyectos"],
   ["/#proceso", "Proceso"],
   ["/#contacto", "Contacto"],
 ];

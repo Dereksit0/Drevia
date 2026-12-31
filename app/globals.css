@@ -390,8 +390,6 @@ strong { font-weight: 600; }
   .carrusel-sombra { width: 6%; }
   .carrusel-controles { padding-top: 10px; }
   .carrusel-flecha { display: none !important; }
-  .carrusel-controles .carrusel-pausa { width: 44px; height: 44px; background: none; color: var(--texto-noche); clip-path: none; }
-  .carrusel-pausa svg { width: 16px; height: 16px; }
 
   .proyectos { padding: 16px 0 72px; }
   .proyectos-marco { padding: 0 20px; }
