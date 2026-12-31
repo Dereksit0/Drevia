@@ -1,5 +1,6 @@
 import { IconoCorreo, IconoFacebook, IconoInstagram, LogoWhatsApp } from "./Iconos";
 import { contacto, servicios } from "@/lib/datos";
+import { rutaServicio } from "@/lib/paginas-servicio";
 
 export function Pie() {
   return (
@@ -14,7 +15,7 @@ export function Pie() {
             <strong>Servicios</strong>
             <div>
               {servicios.map((s) => (
-                <a key={s.icono} href="/#servicios">
+                <a key={s.icono} href={rutaServicio(s.icono)}>
                   <span className="solo-grande">{s.nombre}</span>
                   <span className="solo-celular">{s.corto}</span>
                 </a>
