@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Contacto } from "@/components/Contacto";
-import { FijoCelular } from "@/components/FijoCelular";
+import { Flotante } from "@/components/Flotante";
 import { Navegacion } from "@/components/Navegacion";
 import { Pie } from "@/components/Pie";
 import { Proceso } from "@/components/Proceso";
@@ -102,7 +102,7 @@ export default async function PaginaServicio({ params }: Props) {
           <Contacto />
         </main>
         <Pie />
-        <FijoCelular />
+        <Flotante mensaje={servicio.mensaje} />
       </div>
     </>
   );

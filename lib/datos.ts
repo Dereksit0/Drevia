@@ -9,6 +9,9 @@ export const contacto = {
   facebook: "https://www.facebook.com/profile.php?id=61586295823455",
 };
 
+/** Texto del botón flotante de WhatsApp. */
+export const botonWhatsapp = "Solicitar cotización";
+
 /** Enlace de WhatsApp con el mensaje ya escrito. */
 export const whatsapp = (mensaje: string) =>
   `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(`Hola Drevia, ${mensaje}`)}`;
@@ -164,16 +167,16 @@ export const proyectos: Proyecto[] = [
   },
 ];
 
-/** "opcion" es la respuesta que se marca en el formulario al elegir "Quiero esto". */
+/** "opcion" es la respuesta que se marca en el formulario al elegir "Quiero esto"; "mensaje", lo que se escribe en WhatsApp desde la página del servicio. */
 export const servicios = [
-  { nombre: "Páginas web", corto: "Páginas web", icono: "web", texto: "Para que te encuentren, te entiendan y te escriban.", opcion: "Página web" },
-  { nombre: "Tiendas en línea", corto: "Tiendas en línea", icono: "tienda", texto: "Para vender a cualquier hora, aunque el local esté cerrado.", opcion: "Tienda en línea" },
-  { nombre: "Chatbots", corto: "Chatbots", icono: "chatbot", texto: "Para contestar al momento las preguntas de siempre.", opcion: "Chatbot" },
-  { nombre: "Sistemas a la medida", corto: "Sistemas", icono: "sistema", texto: "Para dejar el Excel y trabajar como tu negocio funciona.", opcion: "Sistema a la medida" },
-  { nombre: "CRM", corto: "CRM", icono: "crm", texto: "Para saber quién te preguntó y darle seguimiento.", opcion: "CRM" },
-  { nombre: "ERP", corto: "ERP", icono: "erp", texto: "Para ver ventas, compras e inventario en un solo lugar.", opcion: "ERP" },
-  { nombre: "Aplicaciones móviles", corto: "Apps móviles", icono: "app", texto: "Para que tus clientes tengan tu negocio a la mano en su celular.", opcion: "Aplicación móvil" },
-  { nombre: "Desarrollo de videojuegos", corto: "Videojuegos", icono: "videojuego", texto: "Para convertir tu idea en un juego que se abre en el navegador, sin instalar nada.", opcion: "Videojuego" },
+  { nombre: "Páginas web", corto: "Páginas web", icono: "web", texto: "Para que te encuentren, te entiendan y te escriban.", opcion: "Página web", mensaje: "quiero cotizar una página web." },
+  { nombre: "Tiendas en línea", corto: "Tiendas en línea", icono: "tienda", texto: "Para vender a cualquier hora, aunque el local esté cerrado.", opcion: "Tienda en línea", mensaje: "quiero cotizar una tienda en línea." },
+  { nombre: "Chatbots", corto: "Chatbots", icono: "chatbot", texto: "Para contestar al momento las preguntas de siempre.", opcion: "Chatbot", mensaje: "quiero cotizar un chatbot." },
+  { nombre: "Sistemas a la medida", corto: "Sistemas", icono: "sistema", texto: "Para dejar el Excel y trabajar como tu negocio funciona.", opcion: "Sistema a la medida", mensaje: "quiero cotizar un sistema a la medida." },
+  { nombre: "CRM", corto: "CRM", icono: "crm", texto: "Para saber quién te preguntó y darle seguimiento.", opcion: "CRM", mensaje: "quiero cotizar un CRM." },
+  { nombre: "ERP", corto: "ERP", icono: "erp", texto: "Para ver ventas, compras e inventario en un solo lugar.", opcion: "ERP", mensaje: "quiero cotizar un ERP." },
+  { nombre: "Aplicaciones móviles", corto: "Apps móviles", icono: "app", texto: "Para que tus clientes tengan tu negocio a la mano en su celular.", opcion: "Aplicación móvil", mensaje: "quiero cotizar una aplicación móvil." },
+  { nombre: "Desarrollo de videojuegos", corto: "Videojuegos", icono: "videojuego", texto: "Para convertir tu idea en un juego que se abre en el navegador, sin instalar nada.", opcion: "Videojuego", mensaje: "quiero cotizar un videojuego." },
 ];
 
 export const proceso = [

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Flotante } from "@/components/Flotante";
 import { Navegacion } from "@/components/Navegacion";
 import { Pie } from "@/components/Pie";
 import { TarjetaProyecto } from "@/components/Proyectos";
@@ -31,6 +32,7 @@ export default function PaginaProyectos() {
         </div>
       </main>
       <Pie />
+      <Flotante mensaje="vi sus proyectos y quiero cotizar el mío." cotizar="/#contacto" />
     </>
   );
 }

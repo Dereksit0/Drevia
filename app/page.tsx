@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Contacto } from "@/components/Contacto";
 import { Hero } from "@/components/Hero";
-import { FijoCelular } from "@/components/FijoCelular";
+import { Flotante } from "@/components/Flotante";
 import { Pie } from "@/components/Pie";
 import { Proceso } from "@/components/Proceso";
 import { Proyectos } from "@/components/Proyectos";
@@ -58,7 +58,7 @@ export default function Inicio() {
           <Contacto />
         </main>
         <Pie />
-        <FijoCelular />
+        <Flotante mensaje="quiero cotizar un proyecto." />
       </div>
     </>
   );

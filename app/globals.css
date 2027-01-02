@@ -325,7 +325,33 @@ a.ventana:focus-visible { outline: 4px solid var(--cian); outline-offset: -4px; 
 .pie-redes a { width: 48px; height: 48px; padding: 0; background: var(--noche-2); color: var(--blanco); display: grid; place-items: center; }
 .pie-abajo { border-top: 2px solid var(--noche-2); padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .pie-abajo a { padding: 0; text-decoration: underline; }
-.fijo-celular { display: none; }
+
+/* ---------- WhatsApp flotante ---------- */
+.flotante { position: relative; z-index: 6; }
+.flotante > .btn { display: none; }
+.flotante.escondido:not(:has(:focus-visible)), .flotante.escondido:not(:has(:focus-visible)) .wa { visibility: hidden; }
+.wa {
+  --resorte: linear(0, 0.18 8%, 0.62 20%, 0.93 30%, 1.07 39%, 1.09 46%, 1.02 60%, 0.985 72%, 1);
+  position: fixed; right: 24px; bottom: 24px; color: var(--noche); font-weight: 600; text-decoration: none; touch-action: manipulation; animation: wa-entra 0.8s 0.6s var(--resorte) both;
+}
+.wa:hover { color: var(--noche); }
+.wa:focus-visible { outline: 3px solid var(--cian); outline-offset: 3px; }
+.wa-icono { width: 64px; height: 60px; display: grid; place-items: center; background: var(--noche-2); color: var(--cian); transition: background-color 0.2s; }
+.wa-icono svg { display: none; width: 32px; height: 32px; }
+.wa-puntos { display: flex; gap: 6px; }
+.wa-puntos i { width: 8px; height: 8px; background: currentColor; opacity: 0.55; animation: wa-punto 2.8s ease-in-out infinite; }
+.wa-puntos i:nth-child(2) { animation-delay: 0.18s; }
+.wa-puntos i:nth-child(3) { animation-delay: 0.36s; }
+.wa-mensaje { position: absolute; right: 0; bottom: 70px; padding: 12px 18px; background: var(--cian); white-space: nowrap; transform: translateY(14px) scale(0.6); transform-origin: 100% 100%; opacity: 0; visibility: hidden; transition: transform 0.5s var(--resorte), opacity 0.15s, visibility 0.15s; }
+/* Cuadrito que une la burbuja con el botón. El borde transparente deja pasar el mouse de uno a otro. */
+.wa::after { content: ""; position: absolute; right: 0; bottom: 60px; width: 64px; height: 12px; background: linear-gradient(var(--cian), var(--cian)) 30px 0 / 12px 12px no-repeat; visibility: hidden; }
+.wa:is(:hover, :focus-visible) .wa-icono { background: var(--noche-3); }
+.wa:is(:hover, :focus-visible) svg { display: block; }
+.wa:is(:hover, :focus-visible) .wa-puntos { display: none; }
+.wa:is(:hover, :focus-visible):not(.cerrado) .wa-mensaje { transform: none; opacity: 1; visibility: visible; }
+.wa:is(:hover, :focus-visible):not(.cerrado)::after { visibility: visible; }
+.flotante.escondido:not(:has(:focus-visible)) .wa :is(.wa-mensaje, .wa-icono), .flotante.escondido:not(:has(:focus-visible)) .wa::after { visibility: hidden; }
+.wa-aviso { display: none; }
 
 /* ---------- Páginas interiores ---------- */
 .interior-cabeza { background: var(--noche); padding: 24px 0 72px; }
@@ -489,18 +515,27 @@ a.ventana:focus-visible { outline: 4px solid var(--cian); outline-offset: -4px; 
   .aviso h2, .aviso h2:first-child { font-size: 23px; }
 
   /* Aparece al pasar la primera pantalla y se queda abajo */
-  .fijo-celular.escondido { visibility: hidden; }
-  .fijo-celular { display: block; position: sticky; bottom: 0; z-index: 5; background: var(--noche-pie); padding: 10px 14px; }
+  .flotante { position: sticky; bottom: 0; display: flex; gap: 10px; background: var(--noche-pie); padding: 10px 14px; }
+  .flotante > .btn { display: flex; flex: 1; }
+  .wa { position: static; flex: none; animation: none; }
+  .wa-icono { width: 56px; height: 56px; }
+  .wa-mensaje, .wa::after { display: none; }
+  .wa-aviso { position: absolute; right: 14px; bottom: calc(100% + 10px); display: flex; align-items: center; background: var(--cian); animation: wa-aviso 0.4s both; }
+  .wa-aviso a { padding: 10px 0 10px 18px; color: var(--noche); font-weight: 600; text-decoration: none; }
+  .wa-aviso button { width: 44px; height: 44px; border: 0; background: none; color: var(--noche); font-size: 22px; }
 }
 
 /* ---------- Movimiento ---------- */
 @keyframes parpadeo { 50% { opacity: 0.2; } }
 @keyframes armar { from { visibility: visible; } to { visibility: hidden; } }
 @keyframes flotar { from { transform: translateY(0); } to { transform: translateY(-9px); } }
+@keyframes wa-entra { from { transform: translateY(130px); } }
+@keyframes wa-punto { 0%, 40%, 100% { transform: none; opacity: 0.55; } 20% { transform: translateY(-7px); opacity: 1; } }
+@keyframes wa-aviso { from { transform: translateY(20px); opacity: 0; } }
 @keyframes cubo { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-22px) rotate(7deg); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .nav-logo i, .flota, .cubo, .video-arriba i.andando { animation: none; }
-  .dispositivos { transition: none; }
+  .nav-logo i, .flota, .cubo, .video-arriba i.andando, .wa, .wa-puntos i, .wa-aviso { animation: none; }
+  .dispositivos, .wa-mensaje { transition: none; }
 }
